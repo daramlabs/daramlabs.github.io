@@ -24,4 +24,4 @@ menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.fi
 addEventListener('pageshow',e=>{if(e.persisted)load()});
 
 // 워드마크 글자에 마우스를 올리면 톡 튄다.
-document.querySelectorAll('.letters i').forEach(i=>{i.onpointerenter=()=>i.classList.add('go');i.onanimationend=()=>i.classList.remove('go')});
+document.querySelectorAll('.letters path').forEach(i=>{i.onpointerenter=()=>i.classList.add('go');i.onanimationend=()=>i.classList.remove('go')});

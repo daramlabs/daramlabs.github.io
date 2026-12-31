@@ -19,15 +19,15 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .header .theme{display:grid;place-items:center;width:44px;height:44px;margin:0 -11px 0 -12px;padding:0;border-radius:50%}.theme:hover{background:var(--line)}.theme:active{transform:scale(.92)}
 [data-theme=dark] .to-dark,html:not([data-theme=dark]) .to-light{display:none}
 .logo{flex:none;padding:8px 0}
-.letters{display:flex;width:clamp(116px,14vw,190px);aspect-ratio:2360/360}.letters i{flex:0 0 calc(100%*var(--w));background:url(img/wordmark.webp) calc(100%*var(--s)/(1 - var(--w))) 0/calc(100%/var(--w)) 100% no-repeat;transform-origin:50% 100%}
-[data-theme=dark] :is(.letters,.about img){filter:invert(.96)}
-.letters i.go{animation:hop .6s var(--ease)}
+.logo .letters{display:block;width:clamp(116px,round(14vw,1px),190px);height:auto;overflow:visible;fill:currentColor}
+.letters path{stroke:transparent;stroke-width:30;pointer-events:all;transform-box:fill-box;transform-origin:50% 100%}
+.letters path.go{animation:hop .6s var(--ease)}
 .footer{border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
 .footer-in{max-width:1680px;margin:auto;padding:14px var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 40px}
 .about,.footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
-.about img{display:block;width:120px;height:auto}
+.about svg{display:block;width:120px;height:auto;fill:var(--ink)}
 .footer a{padding:8px 0;text-decoration:none}.footer nav span{font-weight:700;color:var(--ink)}
-@keyframes hop{30%{transform:translateY(-9%) scaleY(1.04)}60%{transform:scaleY(.96)}}
-@media(max-width:700px){.header{gap:12px}.header nav{gap:4px}.contact,.lang summary span{display:none}.lang summary{justify-content:center;width:44px}.header .theme{margin-left:0}.footer{font-size:14px}.about,.footer nav{gap:0 12px}.about img{width:100px}}
-@media(max-width:350px){.letters{width:102px}}
+@keyframes hop{30%{transform:translateY(-32px) scaleY(1.04)}60%{transform:scaleY(.96)}}
+@media(max-width:700px){.header{gap:12px}.header nav{gap:4px}.contact,.lang summary span{display:none}.lang summary{justify-content:center;width:44px}.header .theme{margin-left:0}.footer{font-size:14px}.about,.footer nav{gap:0 12px}.about svg{width:100px}}
+@media(max-width:350px){.logo .letters{width:102px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

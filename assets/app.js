@@ -45,8 +45,8 @@ $$('.tabs button').forEach((b,i,all)=>b.onclick=()=>{all.forEach(x=>x.ariaPresse
 // 알고: 고른 루틴의 작업을 위에서부터 차례로 실행해 보인다.
 const run=$('.run');
 if(run){
-  const picks=$$('.picks button'),routines=$$('.routine'),go=$('.play');let timers=[];
-  const stop=()=>{timers.forEach(clearTimeout);timers=[];run.classList.remove('on','end');$$('.routine li').forEach(li=>li.removeAttribute('class'))};
+  const picks=$$('.picks button'),routines=$$('.run .routine'),go=$('.play');let timers=[];
+  const stop=()=>{timers.forEach(clearTimeout);timers=[];run.classList.remove('on','end');$$('.run .routine li').forEach(li=>li.removeAttribute('class'))};
   picks.forEach((b,i)=>b.onclick=()=>{stop();picks.forEach(x=>x.ariaPressed=x===b);routines.forEach((r,k)=>r.hidden=k!==i)});
   go.onclick=()=>{
     const wasOn=run.classList.contains('on');stop();if(wasOn)return;
