@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="HALO - Night mode and screen filter">HALO - 야간 모드와 화면 필터</title>
+<meta name="description" content="화면 위에 따뜻한 색 필터를 덮고 밝기를 낮추는 안드로이드 앱. 예약과 빠른 설정으로 간편하게 켜고 꺼요.">
+<meta name="theme-color" content="#fbfbfb">
+<link rel="canonical" href="https://daramlabs.github.io/halo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HALO - 야간 모드와 화면 필터">
+<meta property="og:description" content="화면 위에 따뜻한 색 필터를 덮고 밝기를 낮추는 안드로이드 앱. 예약과 빠른 설정으로 간편하게 켜고 꺼요.">
+<meta property="og:url" content="https://daramlabs.github.io/halo/">
+<meta property="og:image" content="https://daramlabs.github.io/assets/img/share-halo.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon-halo.webp">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/app.css">
+<script src="../assets/site.js" defer blocking="render"></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body style="--brand:#2f3a4f;--on:#f6f1ee;--mark:#f8a1a9">
+<div class="page">
+<header class="header">
+<a class="logo" href="../" aria-label="daramlabs 홈" data-en-label="daramlabs home"><span class="letters" aria-hidden="true"><i style="--s:0.00000;--w:0.12691"></i><i style="--s:0.12691;--w:0.12669"></i><i style="--s:0.25360;--w:0.07119"></i><i style="--s:0.32479;--w:0.12182"></i><i style="--s:0.44661;--w:0.16822"></i><i style="--s:0.61483;--w:0.04258"></i><i style="--s:0.65742;--w:0.12648"></i><i style="--s:0.78390;--w:0.12309"></i><i style="--s:0.90699;--w:0.09301"></i></span></a>
+<nav aria-label="주 메뉴" data-en-label="Main menu"><a href="https://play.google.com/store/apps/dev?id=7760505504584189396">Google Play</a><a class="contact" href="mailto:daramlabs@gmail.com" data-en="Contact">문의</a>
+<details class="lang"><summary aria-label="언어 선택" data-en-label="Choose language"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,187a113.4,113.4,0,0,1-20.39-35h40.82a116.94,116.94,0,0,1-10,20.77A108.61,108.61,0,0,1,128,207Zm-26.49-59a135.42,135.42,0,0,1,0-40h53a135.42,135.42,0,0,1,0,40ZM44,128a83.49,83.49,0,0,1,2.43-20H77.25a160.63,160.63,0,0,0,0,40H46.43A83.49,83.49,0,0,1,44,128Zm84-79a113.4,113.4,0,0,1,20.39,35H107.59a116.94,116.94,0,0,1,10-20.77A108.61,108.61,0,0,1,128,49Zm50.73,59h30.82a83.52,83.52,0,0,1,0,40H178.75a160.63,160.63,0,0,0,0-40Zm20.77-24H173.71a140.82,140.82,0,0,0-15.5-34.36A84.51,84.51,0,0,1,199.52,84ZM97.79,49.64A140.82,140.82,0,0,0,82.29,84H56.48A84.51,84.51,0,0,1,97.79,49.64ZM56.48,172H82.29a140.82,140.82,0,0,0,15.5,34.36A84.51,84.51,0,0,1,56.48,172Zm101.73,34.36A140.82,140.82,0,0,0,173.71,172h25.81A84.51,84.51,0,0,1,158.21,206.36Z"/></svg><span data-en="English">한국어</span></summary><div class="menu"><button type="button" data-lang="ko" lang="ko">한국어<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></button><button type="button" data-lang="en" lang="en">English<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></button></div></details>
+<button class="theme" type="button" aria-label="다크 모드로 전환"><svg class="to-dark" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg><svg class="to-light" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button></nav>
+</header>
+<main>
+<section class="panel sky">
+<div class="sky-art"><img src="../assets/img/halo-sky-off.webp" width="1436" height="800" alt=""><img src="../assets/img/halo-sky-on.webp" width="1436" height="800" alt=""></div>
+<div class="copy">
+<h1 data-en="A softer screen&lt;br>at night.">눈부신 밤,<br>편안하게.</h1>
+<p class="sub" data-en="HALO lays a warm color filter over your screen and dims it. Set the intensity and brightness the way you like.">화면 위에 따뜻한 색 필터를 덮고 밝기를 낮춰요. 세기와 밝기는 원하는 만큼 조절하세요.</p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.ogoons.halo"><span data-en="Get it on Google Play">Google Play에서 받기</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+</div>
+</section>
+<section class="two">
+<div>
+<h2 data-en="Try it on this&amp;nbsp;page.">지금 이 페이지에서 켜&nbsp;보세요.</h2>
+<p class="sub" data-en="Turn on the switch and the filter covers the whole page.">스위치를 켜면 보고 있는 페이지 전체에 필터가 덮여요.</p>
+<p class="sub" style="font-size:15px" data-en="This imitates the app's filter colors on the web, so it may look a little different on your phone.">앱의 필터 색을 웹에서 흉내 낸 거예요. 실제 기기에서는 조금 다르게 보일 수 있어요.</p>
+</div>
+<div class="panel remote">
+<div><p class="state"><span aria-hidden="true">꺼짐</span><small data-en="Night mode">야간 모드</small></p><button class="switch" type="button" role="switch" aria-checked="false" aria-label="야간 모드" data-en-label="Night mode"></button></div>
+<div><label for="intensity"><output for="intensity">45</output><small data-en="Intensity">세기</small></label><input id="intensity" type="range" min="0" max="90" value="45"></div>
+<div><label for="brightness"><output for="brightness">70</output><small data-en="Brightness">밝기</small></label><input id="brightness" type="range" min="0" max="100" value="70"></div>
+<div class="colors"><button type="button" style="--c:#f8a1a9" data-filter="#21130A" aria-pressed="true" aria-label="따뜻한 분홍" data-en-label="Warm pink"></button><button type="button" style="--c:#c8823a" data-filter="#1E1409" aria-pressed="false" aria-label="촛불색" data-en-label="Candle"></button><button type="button" style="--c:#a98763" data-filter="#19140F" aria-pressed="false" aria-label="옅은 갈색" data-en-label="Soft brown"></button><button type="button" style="--c:#8f8b8e" data-filter="#151515" aria-pressed="false" aria-label="회색" data-en-label="Gray"></button></div>
+</div>
+</section>
+<section class="two">
+<div class="device device-first"><img src="../assets/img/halo-screen.webp" width="620" height="1246" alt="HALO 앱 화면. 야간 모드 스위치, 세기와 밝기, 필터 색, 예약 시각이 보인다." data-en-alt="HALO app screen with the night mode switch, intensity, brightness, filter colors and schedule" loading="lazy"></div>
+<div>
+<h2 data-en="Set it once. Forget&amp;nbsp;it.">켜는 건 잊어도 돼요.</h2>
+<ul class="points">
+<li><h3 data-en="On a schedule">시각을 정해 두면 알아서</h3><p data-en="Pick when night mode turns on and off, and HALO does the rest.">켜고 끌 시각을 정하면 야간 모드가 시간에 맞춰 켜지고 꺼져요.</p></li>
+<li><h3 data-en="Without opening the app">앱을 열지 않고 바로</h3><p data-en="Switch it on or off from the Quick Settings tile or the notification.">빠른 설정 타일과 알림에서 바로 켜고 꺼요.</p></li>
+<li><h3 data-en="Only at home &lt;span class=&quot;plus&quot;>Premium&lt;/span>">집에 있을 때만 <span class="plus">프리미엄</span></h3><p data-en="At the scheduled time, night mode turns on if you are at home and stays off if you are out.">예약한 시각에 집에 있으면 켜고, 밖에 있으면 켜지 않아요.</p></li>
+</ul>
+</div>
+</section>
+<section class="panel vow">
+<h2 data-en="HALO never reads your&amp;nbsp;screen.">화면 내용은 읽지&nbsp;않아요.</h2>
+<p class="sub" data-en="A normal filter cannot cover the notification panel. HALO uses the accessibility service only to extend the filter there.">알림 영역은 일반 필터로 덮을 수 없는 곳이에요. 거기까지 필터를 넓힐 때만 접근성 서비스를 써요.</p>
+<ul>
+<li data-en="It does not read or store what is on your screen.">화면에 보이는 내용을 읽거나 저장하지 않아요.</li>
+<li data-en="It does not tap or act for you.">대신 누르거나 조작하지 않아요.</li>
+<li data-en="It is optional. Everything else works without it.">켜지 않아도 나머지 기능은 그대로 쓸 수 있어요.</li>
+</ul>
+</section>
+<section class="faq">
+<h2 data-en="Questions">궁금한 점</h2>
+<div>
+<details name="faq"><summary><span data-en="Is HALO free?">무료로 쓸 수 있나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="Yes, HALO is free with ads. Premium removes the ads, lets you adjust intensity, brightness and color from the notification, and adds the only-at-home schedule.">네. 광고가 포함된 무료 앱이에요. 프리미엄을 구매하면 광고가 사라지고, 알림에서 세기와 밝기, 색을 바로 조절하고, 집에 있을 때만 켜는 예약도 쓸 수 있어요.</p></details>
+<details name="faq"><summary><span data-en="Do I have to turn on the accessibility service?">접근성 서비스를 꼭 켜야 하나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="No. Turn it on only if you want the filter over the notification panel too. You can turn it off anytime in settings.">아니요. 알림 영역까지 필터를 덮고 싶을 때만 켜면 돼요. 설정에서 언제든 끌 수 있어요.</p></details>
+<details name="faq"><summary><span data-en="Why does the notification stay on?">알림이 계속 떠 있는 이유는요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="Android shows a notification for an app that keeps running, so the filter is not shut down halfway. You can use it to switch night mode on and off.">필터가 도중에 꺼지지 않도록 안드로이드가 실행 중인 앱을 알림으로 보여 줘요. 이 알림에서 야간 모드를 바로 켜고 끌 수 있어요.</p></details>
+<details name="faq"><summary><span data-en="What if the screen gets too dark to see?">화면이 너무 어두워서 아무것도 안 보이면요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="Press the power button to turn the screen off and on 3 times quickly. Night mode turns off.">전원 버튼으로 화면을 빠르게 3번 껐다 켜세요. 야간 모드가 꺼져요.</p></details>
+<details name="faq"><summary><span data-en="How do I get help?">문의는 어디로 하나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="Email &lt;a href=&quot;mailto:daramlabs@gmail.com&quot;>daramlabs@gmail.com&lt;/a>."><a href="mailto:daramlabs@gmail.com">daramlabs@gmail.com</a>으로 보내 주세요.</p></details>
+</div>
+</section>
+<section class="panel close">
+<img src="../assets/img/halo-moon.webp" width="312" height="312" alt="" class="moon-img" loading="lazy">
+<h2 data-en="Turn it on tonight.">오늘 밤부터 켜&nbsp;보세요.</h2>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.ogoons.halo"><span data-en="Get it on Google Play">Google Play에서 받기</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+</section>
+</main>
+</div>
+<footer class="footer">
+<div class="footer-in">
+<div class="about"><img src="../assets/img/wordmark.webp" width="2360" height="360" alt="daramlabs" loading="lazy"><a href="mailto:daramlabs@gmail.com">daramlabs@gmail.com</a></div>
+<nav aria-label="개인정보처리방침" data-en-label="Privacy policy"><span data-en="Privacy policy (Korean)">개인정보처리방침</span><a href="../privacy-algo.html" data-en="Algo">알고</a><a href="../privacy-halo.html">HALO</a><a href="../privacy-pushman.html" data-en="Pushman">푸시맨</a></nav>
+</div>
+</footer>
+<div class="shade" aria-hidden="true"><i></i><i></i></div>
+</body>
+</html>

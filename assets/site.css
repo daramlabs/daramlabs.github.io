@@ -1,0 +1,33 @@
+/* 모든 페이지가 함께 쓰는 색, 헤더, 푸터 */
+:root{color-scheme:light;--page:#fbfbfb;--ink:#0d0d0d;--sub:#5c5c5c;--line:#dedede;--r:28px;--pad:clamp(20px,3vw,48px)}
+/* 테마는 site.js 가 html 의 data-theme 에 적는다. */
+[data-theme=dark]{color-scheme:dark;--page:#0f0f0f;--ink:#f4f4f4;--sub:#a3a3a3;--line:#2c2c2c}
+*{box-sizing:border-box;margin:0}
+body{min-height:100dvh;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+.page{overflow:clip;flex:1;width:100%;max-width:1680px;margin:0 auto;padding:clamp(14px,2vw,30px) var(--pad);display:flex;flex-direction:column}
+.header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.header nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,32px);font-size:16px;font-weight:600}
+.header nav a{padding:10px 0;text-decoration:none;white-space:nowrap}.header nav a:hover,.footer a:hover{text-decoration:underline}
+.header button,.lang summary{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.header svg{display:block;width:21px;height:21px;flex:none}
+.lang{position:relative}.lang summary{display:flex;align-items:center;gap:8px;min-height:44px;list-style:none;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:hover span{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.menu{position:absolute;z-index:1;right:-10px;top:calc(100% + 4px);min-width:156px;padding:6px;border:1px solid var(--line);border-radius:18px;background:var(--page);box-shadow:0 16px 36px -16px #0005}
+.menu button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;border-radius:12px;color:var(--sub)}.menu button:hover{background:var(--line);color:var(--ink)}.menu svg{width:16px;height:16px;visibility:hidden}.menu [aria-pressed=true]{color:var(--ink)}.menu [aria-pressed=true] svg{visibility:visible}
+.header .theme{display:grid;place-items:center;width:44px;height:44px;margin:0 -11px 0 -12px;padding:0;border-radius:50%}.theme:hover{background:var(--line)}.theme:active{transform:scale(.92)}
+[data-theme=dark] .to-dark,html:not([data-theme=dark]) .to-light{display:none}
+.logo{flex:none;padding:8px 0}
+.letters{display:flex;width:clamp(116px,14vw,190px);aspect-ratio:2360/360}.letters i{flex:0 0 calc(100%*var(--w));background:url(img/wordmark.webp) calc(100%*var(--s)/(1 - var(--w))) 0/calc(100%/var(--w)) 100% no-repeat;transform-origin:50% 100%}
+[data-theme=dark] :is(.letters,.about img){filter:invert(.96)}
+.letters i.go{animation:hop .6s var(--ease)}
+.footer{border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
+.footer-in{max-width:1680px;margin:auto;padding:14px var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 40px}
+.about,.footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.about img{display:block;width:120px;height:auto}
+.footer a{padding:8px 0;text-decoration:none}.footer nav span{font-weight:700;color:var(--ink)}
+@keyframes hop{30%{transform:translateY(-9%) scaleY(1.04)}60%{transform:scaleY(.96)}}
+@media(max-width:700px){.header{gap:12px}.header nav{gap:4px}.contact,.lang summary span{display:none}.lang summary{justify-content:center;width:44px}.header .theme{margin-left:0}.footer{font-size:14px}.about,.footer nav{gap:0 12px}.about img{width:100px}}
+@media(max-width:350px){.letters{width:102px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

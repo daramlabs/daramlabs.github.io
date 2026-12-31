@@ -1,0 +1,30 @@
+main{flex:1;display:flex;flex-direction:column;justify-content:center}
+h1{text-align:center;text-wrap:balance;font-size:clamp(42px,4.6vw,68px);line-height:1.2;letter-spacing:-.045em;font-weight:700;margin:clamp(30px,25vh - 155px,130px) 0 calc(clamp(30px,25vh - 155px,130px) + 28px)}
+:lang(en) h1{letter-spacing:-.03em}
+/* 카드: 6칸 격자. 기본은 한 줄에 3개, 마지막 줄에 1~2개가 남으면 2개짜리 줄로 바꿔 빈칸을 없앤다. */
+.apps{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(390px,1fr);gap:56px 12px}
+.item{grid-column:span 2;display:flex;flex-direction:column}
+.since{margin-top:12px;text-align:center;font-size:15px;line-height:1.4;color:var(--sub)}
+.app{position:relative;display:block;flex:1;container-type:inline-size;text-decoration:none;transition:transform .35s var(--ease),color .4s;-webkit-tap-highlight-color:transparent;border-radius:var(--r);clip-path:inset(-60px 0 0 round 0 0 var(--r) var(--r));background:var(--bg);color:var(--fg,#14110d)}
+/* 한 줄일 때 카드가 휴대폰 화면보다 길어져 아래가 비지 않게 한다. */
+@media(min-width:981px){.apps:not(:has(>:nth-child(4))){max-height:min(36vw + 73px,643px)}}
+@media(min-width:981px){.apps:has(>:nth-child(3n+1):last-child)>:nth-last-child(-n+4),.apps:has(>:nth-child(3n+2):last-child)>:nth-last-child(-n+2){grid-column:span 3}}
+.app:active{transform:scale(.98)}.app:focus-visible{outline-offset:-8px;border-radius:var(--r)}
+.in{position:relative;height:100%;display:flex;flex-direction:column;padding:54px 28px 0;text-align:center}
+/* 아이콘은 카드 위쪽 경계선에 절반 걸친다. 테두리는 바탕색이라 카드를 파낸 것처럼 보인다. */
+.name img{position:absolute;left:50%;top:0;width:68px;height:68px;margin:-34px;border-radius:50%;box-shadow:0 0 0 6px var(--page);transition:scale .5s var(--ease)}
+.app h2{font-size:32px;line-height:1.15;letter-spacing:-.03em}.app p{margin:6px 0 0;font-size:17px;opacity:.85}
+.view{flex:1;position:relative;margin-top:28px;perspective:900px}
+.phone{position:absolute;left:0;right:0;top:0;margin:auto;width:min(76%,330px);aspect-ratio:620/1076;overflow:hidden;border:6px solid #14161b;border-radius:11% 11% 0 0/6.34% 6.34% 0 0;background:#14161b;box-shadow:0 20px 44px -18px #0006;transform:rotateY(calc(var(--x,0)*11deg)) rotateX(calc(var(--y,0)*-6deg));transition:transform .5s var(--ease),translate .6s var(--ease);animation:rise .9s var(--ease) backwards}
+.item:nth-child(3n+2) .phone{animation-delay:.08s}.item:nth-child(3n) .phone{animation-delay:.16s}
+.strip{display:flex;height:100%;transition:transform .5s var(--ease)}.strip img{flex:none;width:100%;height:100%;object-fit:cover;object-position:top}
+@media(hover:hover){.app:hover .phone{translate:0 -10px}.app:hover .name img{scale:1.1}}
+/* HALO: --p(0~1)가 커질수록 밤이 되고 달이 뜬다. */
+.night::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:calc(var(--p,0)*2);transition:opacity .5s;background:radial-gradient(circle at 6% 36%,#fff 1px,#fff0 2px),radial-gradient(circle at 93% 7%,#fffc 1px,#fff0 2px),radial-gradient(circle at 8% 9%,#fff9 1px,#fff0 2px),radial-gradient(circle at 7% 62%,#fff9 1px,#fff0 2px),radial-gradient(circle at 95% 58%,#fff 1px,#fff0 2px),#2f3a4f}
+.night.on{color:#fff}
+.moon{position:absolute;right:5%;top:29%;width:38%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#ffd3b8,#f79aa8);box-shadow:0 0 60px 12px #f79aa866;opacity:calc(var(--p,0)*2);transform:translateY(calc((1 - var(--p,0))*110%));transition:transform .7s var(--ease),opacity .4s}
+/* 넓은 카드(한 줄에 2개)는 글을 왼쪽, 화면을 오른쪽에 둔다. */
+@container(min-width:560px){.in{display:grid;grid-template-columns:1fr min(46%,310px);grid-template-rows:1fr 1.15fr;column-gap:24px;text-align:left}.name{align-self:end}.name img{left:28px;margin-left:0}.view{grid-area:1/2/3/3;margin-top:8px}.phone{width:100%}}
+@keyframes rise{from{transform:translateY(70%)}}
+@media(max-width:980px){h1{text-align:left;font-size:max(clamp(32px,9.6vw,38px),4.6vw);margin:34px 0 52px}.apps{grid-template-columns:1fr;grid-auto-rows:204px;gap:48px}.item{grid-column:auto}.since{margin:8px 0 0 22px;text-align:left}.in{display:grid;grid-template-columns:1fr 116px;grid-template-rows:1fr 1.5fr;column-gap:14px;padding:16px 18px 0 22px;text-align:left}.name{align-self:end}.name img{left:22px;width:56px;height:56px;margin:-28px 0;box-shadow:0 0 0 5px var(--page)}.app h2{font-size:27px}.app p{font-size:16px}.view{grid-area:1/2/3/3;margin-top:6px}.phone{width:100%;border-width:4px}.night::before{background:#2f3a4f}.moon{right:27%;top:5%;width:17%;box-shadow:none}}
+@media(max-width:350px){.in{grid-template-columns:1fr 92px;padding-left:16px}}

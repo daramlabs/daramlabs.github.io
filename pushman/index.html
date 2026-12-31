@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Pushman - Find past notifications again">푸시맨 - 지나간 알림을 다시 찾는 앱</title>
+<meta name="description" content="기기에 오는 알림을 기록해 두고 검색과 앱 필터로 다시 찾는 안드로이드 앱. 기록은 기기에만 저장돼요.">
+<meta name="theme-color" content="#fbfbfb">
+<link rel="canonical" href="https://daramlabs.github.io/pushman/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="푸시맨 - 지나간 알림을 다시 찾는 앱">
+<meta property="og:description" content="기기에 오는 알림을 기록해 두고 검색과 앱 필터로 다시 찾는 안드로이드 앱. 기록은 기기에만 저장돼요.">
+<meta property="og:url" content="https://daramlabs.github.io/pushman/">
+<meta property="og:image" content="https://daramlabs.github.io/assets/img/share-pushman.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon-pushman.webp">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/app.css">
+<script src="../assets/site.js" defer blocking="render"></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body style="--brand:#1c1917;--on:#f7f4ee;--mark:#fdcf04">
+<div class="page">
+<header class="header">
+<a class="logo" href="../" aria-label="daramlabs 홈" data-en-label="daramlabs home"><span class="letters" aria-hidden="true"><i style="--s:0.00000;--w:0.12691"></i><i style="--s:0.12691;--w:0.12669"></i><i style="--s:0.25360;--w:0.07119"></i><i style="--s:0.32479;--w:0.12182"></i><i style="--s:0.44661;--w:0.16822"></i><i style="--s:0.61483;--w:0.04258"></i><i style="--s:0.65742;--w:0.12648"></i><i style="--s:0.78390;--w:0.12309"></i><i style="--s:0.90699;--w:0.09301"></i></span></a>
+<nav aria-label="주 메뉴" data-en-label="Main menu"><a href="https://play.google.com/store/apps/dev?id=7760505504584189396">Google Play</a><a class="contact" href="mailto:daramlabs@gmail.com" data-en="Contact">문의</a>
+<details class="lang"><summary aria-label="언어 선택" data-en-label="Choose language"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,187a113.4,113.4,0,0,1-20.39-35h40.82a116.94,116.94,0,0,1-10,20.77A108.61,108.61,0,0,1,128,207Zm-26.49-59a135.42,135.42,0,0,1,0-40h53a135.42,135.42,0,0,1,0,40ZM44,128a83.49,83.49,0,0,1,2.43-20H77.25a160.63,160.63,0,0,0,0,40H46.43A83.49,83.49,0,0,1,44,128Zm84-79a113.4,113.4,0,0,1,20.39,35H107.59a116.94,116.94,0,0,1,10-20.77A108.61,108.61,0,0,1,128,49Zm50.73,59h30.82a83.52,83.52,0,0,1,0,40H178.75a160.63,160.63,0,0,0,0-40Zm20.77-24H173.71a140.82,140.82,0,0,0-15.5-34.36A84.51,84.51,0,0,1,199.52,84ZM97.79,49.64A140.82,140.82,0,0,0,82.29,84H56.48A84.51,84.51,0,0,1,97.79,49.64ZM56.48,172H82.29a140.82,140.82,0,0,0,15.5,34.36A84.51,84.51,0,0,1,56.48,172Zm101.73,34.36A140.82,140.82,0,0,0,173.71,172h25.81A84.51,84.51,0,0,1,158.21,206.36Z"/></svg><span data-en="English">한국어</span></summary><div class="menu"><button type="button" data-lang="ko" lang="ko">한국어<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></button><button type="button" data-lang="en" lang="en">English<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></button></div></details>
+<button class="theme" type="button" aria-label="다크 모드로 전환"><svg class="to-dark" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg><svg class="to-light" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button></nav>
+</header>
+<main>
+<section class="panel hero-push">
+<div>
+<h1 data-en="Missed it?&lt;br>&lt;em>It's all here.&lt;/em>">놓친 알림,<br><em>다시 찾아보세요.</em></h1>
+<p class="sub" data-en="Pushman keeps a log of your notifications, so you can search and filter them later.">기기에 오는 알림을 기록해 두고, 검색과 앱 필터로 다시 찾아요.</p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.ogoons.pushman"><span data-en="Get it on Google Play">Google Play에서 받기</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+</div>
+<img src="../assets/img/pushman-mascot.webp" width="603" height="720" alt="노란 모자에 선글라스를 쓴 푸시맨" data-en-alt="Pushman in a yellow beanie and sunglasses">
+</section>
+<section>
+<h2 data-en="Swipe it away. It's&amp;nbsp;still&amp;nbsp;here.">밀어 버려도 남아&nbsp;있어요.</h2>
+<p class="sub" data-en="Swipe a notification to the side.">알림을 옆으로 밀어 보세요.</p>
+<div class="panel swipe">
+<div class="tray">
+<div class="note"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,44H32A20,20,0,0,0,12,64V192a20,20,0,0,0,20,20H224a20,20,0,0,0,20-20V64A20,20,0,0,0,224,44Zm-4,24V88H36V68ZM36,188V112H220v76Zm172-24a12,12,0,0,1-12,12H164a12,12,0,0,1,0-24h32A12,12,0,0,1,208,164Zm-68,0a12,12,0,0,1-12,12H116a12,12,0,0,1,0-24h12A12,12,0,0,1,140,164Z"/></svg><div><b data-en="Card payment">카드 승인</b><span data-en="Corner Books $12.40">동네책방 12,400원</span></div><button type="button" aria-label="카드 승인 알림 지우기" data-en-label="Dismiss Card payment"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button></div>
+<div class="note"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M225.6,62.64l-88-48.17a19.91,19.91,0,0,0-19.2,0l-88,48.17A20,20,0,0,0,20,80.19v95.62a20,20,0,0,0,10.4,17.55l88,48.17a19.89,19.89,0,0,0,19.2,0l88-48.17A20,20,0,0,0,236,175.81V80.19A20,20,0,0,0,225.6,62.64ZM128,36.57,200,76,178.57,87.73l-72-39.42Zm0,78.83L56,76,81.56,62l72,39.41ZM44,96.79l72,39.4v76.67L44,173.44Zm96,116.07V136.19l24-13.13V152a12,12,0,0,0,24,0V109.92l24-13.13v76.65Z"/></svg><div><b data-en="Delivery">택배</b><span data-en="Arriving today around 2 PM">오늘 오후 2시쯤 도착해요</span></div><button type="button" aria-label="택배 알림 지우기" data-en-label="Dismiss Delivery"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button></div>
+<div class="note"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,0,0,31.85,177.23L21,209.66A20,20,0,0,0,46.34,235l32.43-10.81A108,108,0,1,0,128,20Zm0,192a84,84,0,0,1-42.06-11.27,12,12,0,0,0-6-1.62,12.1,12.1,0,0,0-3.8.62l-29.79,9.93,9.93-29.79a12,12,0,0,0-1-9.81A84,84,0,1,1,128,212Z"/></svg><div><b data-en="Olivia">서연</b><span data-en="See you at the station, Saturday at 7!">토요일 7시에 역 앞에서 봐!</span></div><button type="button" aria-label="서연 알림 지우기" data-en-label="Dismiss Olivia"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button></div>
+<div class="again"><p data-en="All cleared, and the log still has them.">알림을 모두 지웠지만, 기록은 그대로예요.</p><button type="button"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span data-en="Try again">다시 해 보기</span></button></div>
+</div>
+<div class="log"><img src="../assets/img/pushman-wordmark.webp" width="425" height="96" alt="pushman"><h3 data-en="Today">오늘</h3>
+<article><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,44H32A20,20,0,0,0,12,64V192a20,20,0,0,0,20,20H224a20,20,0,0,0,20-20V64A20,20,0,0,0,224,44Zm-4,24V88H36V68ZM36,188V112H220v76Zm172-24a12,12,0,0,1-12,12H164a12,12,0,0,1,0-24h32A12,12,0,0,1,208,164Zm-68,0a12,12,0,0,1-12,12H116a12,12,0,0,1,0-24h12A12,12,0,0,1,140,164Z"/></svg><div><b data-en="Card payment">카드 승인</b><span data-en="Corner Books $12.40">동네책방 12,400원</span></div><time data-en="10:41 AM">오전 10:41</time></article>
+<article><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M225.6,62.64l-88-48.17a19.91,19.91,0,0,0-19.2,0l-88,48.17A20,20,0,0,0,20,80.19v95.62a20,20,0,0,0,10.4,17.55l88,48.17a19.89,19.89,0,0,0,19.2,0l88-48.17A20,20,0,0,0,236,175.81V80.19A20,20,0,0,0,225.6,62.64ZM128,36.57,200,76,178.57,87.73l-72-39.42Zm0,78.83L56,76,81.56,62l72,39.41ZM44,96.79l72,39.4v76.67L44,173.44Zm96,116.07V136.19l24-13.13V152a12,12,0,0,0,24,0V109.92l24-13.13v76.65Z"/></svg><div><b data-en="Delivery">택배</b><span data-en="Arriving today around 2 PM">오늘 오후 2시쯤 도착해요</span></div><time data-en="10:32 AM">오전 10:32</time></article>
+<article><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,0,0,31.85,177.23L21,209.66A20,20,0,0,0,46.34,235l32.43-10.81A108,108,0,1,0,128,20Zm0,192a84,84,0,0,1-42.06-11.27,12,12,0,0,0-6-1.62,12.1,12.1,0,0,0-3.8.62l-29.79,9.93,9.93-29.79a12,12,0,0,0-1-9.81A84,84,0,1,1,128,212Z"/></svg><div><b data-en="Olivia">서연</b><span data-en="See you at the station, Saturday at 7!">토요일 7시에 역 앞에서 봐!</span></div><time data-en="10:18 AM">오전 10:18</time></article>
+</div>
+</div>
+</section>
+<section class="two">
+<div>
+<h2 data-en="Find it your&amp;nbsp;way.">찾는 방법은 여러&nbsp;가지예요.</h2>
+<div class="tabs">
+<button type="button" aria-pressed="true"><b data-en="By time">시간순으로</b><span data-en="Browse by today, yesterday and date, or search with any word you remember.">오늘, 어제, 날짜별로 정리된 목록에서 보고, 기억나는 낱말로 검색해요.</span></button>
+<button type="button" aria-pressed="false"><b data-en="By app">앱별로</b><span data-en="Tap an app chip to see only that app. Pin the ones you check often.">앱 칩을 누르면 그 앱의 알림만 보여요. 자주 보는 앱은 앞에 고정하세요.</span></button>
+<button type="button" aria-pressed="false"><b data-en="By conversation">대화방별로</b><span data-en="Messenger notifications become chat bubbles, with the messages before and after.">메신저 알림은 말풍선으로 모아 앞뒤 대화와 함께 읽어요.</span></button>
+<button type="button" aria-pressed="false"><b data-en="Only what you need">필요한 것만</b><span data-en="Choose what to record for each app, and filter out the rest by words.">앱마다 기록할지 정하고, 필요 없는 알림은 단어로 걸러 내요.</span></button>
+</div>
+</div>
+<div class="device device-first"><div class="reel"><img src="../assets/img/screen-pushman-1.webp" width="620" height="1076" alt="푸시맨 화면: 시간순으로" data-en-alt="Pushman screen: By time" data-en-src="../assets/img/screen-pushman-1-en.webp"><img src="../assets/img/screen-pushman-2.webp" width="620" height="1076" alt="푸시맨 화면: 앱별로" data-en-alt="Pushman screen: By app" data-en-src="../assets/img/screen-pushman-2-en.webp"><img src="../assets/img/screen-pushman-3.webp" width="620" height="1076" alt="푸시맨 화면: 대화방별로" data-en-alt="Pushman screen: By conversation" data-en-src="../assets/img/screen-pushman-3-en.webp"><img src="../assets/img/screen-pushman-4.webp" width="620" height="1076" alt="푸시맨 화면: 필요한 것만" data-en-alt="Pushman screen: Only what you need" data-en-src="../assets/img/screen-pushman-4-en.webp"></div></div>
+</section>
+<section class="story">
+<h2 data-en="It started with a card payment on a&amp;nbsp;trip.">여행지에서 카드를 쓰다가&nbsp;만들었어요.</h2>
+<p data-en="I wanted to check what I had spent and whether anything was charged by mistake, but card apps were slow to list a payment. So I built Pushman to &lt;mark>collect the approval notifications&lt;/mark>.">얼마를 썼는지, 잘못 결제된 건 없는지 바로 보고 싶었는데 카드사 앱은 내역이 늦게 떴어요. 그래서 <mark>결제 승인 알림을 모아 보려고</mark> 푸시맨을 만들었습니다.</p>
+<p data-en="Set the app you check most as home, and its notifications are the first thing you see.">자주 보는 앱을 첫 화면으로 정해 두면, 앱을 열자마자 그 알림부터 보여요.</p>
+</section>
+<section class="panel keep">
+<img src="../assets/img/pushman-lock.webp" width="581" height="720" alt="자물쇠를 든 푸시맨" data-en-alt="Pushman with a padlock" loading="lazy">
+<div>
+<h2 data-en="Your history stays on this&amp;nbsp;device.">기록은 이 기기에만 저장돼요.</h2>
+<ul>
+<li><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span data-en="It is never sent to a server or backed up to the cloud.">서버로 보내거나 클라우드에 백업하지 않아요.</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span data-en="Turn on App lock to open it with your fingerprint, face or screen lock.">앱 잠금을 켜면 지문, 얼굴, 화면 잠금으로 열어요.</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span data-en="Export files are saved only where you choose.">내보낸 파일은 내가 고른 곳에만 저장돼요.</span></li>
+</ul>
+</div>
+</section>
+<section class="faq">
+<h2 data-en="Questions">궁금한 점</h2>
+<div>
+<details name="faq"><summary><span data-en="Is Pushman free?">무료로 쓸 수 있나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="Yes, Pushman is free with ads. Buy Premium once to remove all ads. It also applies to your other devices with the same Google account.">네. 광고가 포함된 무료 앱이에요. 프리미엄을 한 번 구매하면 앱 안의 모든 광고가 사라지고, 같은 Google 계정이면 다른 기기에도 적용돼요.</p></details>
+<details name="faq"><summary><span data-en="Can I see notifications from before I installed it?">설치하기 전에 온 알림도 볼 수 있나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="No. Pushman records notifications that arrive after you allow Notification access in your device settings.">아니요. 기기 설정에서 알림 접근 권한을 허용한 뒤에 온 알림부터 기록돼요.</p></details>
+<details name="faq"><summary><span data-en="How long is the history kept?">기록은 얼마나 보관하나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="30 days by default. You can choose from 7 days up to unlimited, and older records are deleted automatically.">기본은 30일이고, 7일부터 무제한까지 바꿀 수 있어요. 기간이 지난 기록은 알아서 지워요.</p></details>
+<details name="faq"><summary><span data-en="Are some notifications not recorded?">기록되지 않는 알림도 있나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="Yes. Progress, now-playing and other constantly updating notifications are skipped. Pushman also cannot record what an app leaves out of its notification.">다운로드 진행률이나 재생 중 알림처럼 계속 바뀌는 알림은 기록하지 않아요. 원래 앱이 알림에 싣지 않은 내용도 기록할 수 없어요.</p></details>
+<details name="faq"><summary><span data-en="Can I move my history to a new phone?">새 휴대폰으로 옮길 수 있나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="Yes. Export your history to a file and import it on the new device.">네. 기록을 파일로 내보낸 뒤 새 기기에서 가져오면 돼요.</p></details>
+<details name="faq"><summary><span data-en="How do I get help?">문의는 어디로 하나요?</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p data-en="Email &lt;a href=&quot;mailto:daramlabs@gmail.com&quot;>daramlabs@gmail.com&lt;/a>."><a href="mailto:daramlabs@gmail.com">daramlabs@gmail.com</a>으로 보내 주세요.</p></details>
+</div>
+</section>
+<section class="panel close">
+<h2 data-en="Start with your next&amp;nbsp;notification.">다음 알림부터 기록해&nbsp;보세요.</h2>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.ogoons.pushman"><span data-en="Get it on Google Play">Google Play에서 받기</span><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+</section>
+</main>
+</div>
+<footer class="footer">
+<div class="footer-in">
+<div class="about"><img src="../assets/img/wordmark.webp" width="2360" height="360" alt="daramlabs" loading="lazy"><a href="mailto:daramlabs@gmail.com">daramlabs@gmail.com</a></div>
+<nav aria-label="개인정보처리방침" data-en-label="Privacy policy"><span data-en="Privacy policy (Korean)">개인정보처리방침</span><a href="../privacy-algo.html" data-en="Algo">알고</a><a href="../privacy-halo.html">HALO</a><a href="../privacy-pushman.html" data-en="Pushman">푸시맨</a></nav>
+</div>
+</footer>
+</body>
+</html>
