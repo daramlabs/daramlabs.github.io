@@ -2,7 +2,7 @@
 const root=document.documentElement,$$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch{}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
 const url=new URL(location.href),sysDark=matchMedia('(prefers-color-scheme: dark)'),themeButton=document.querySelector('.theme');
-const texts=[['[data-en]','en','innerHTML'],['[data-en-label]','enLabel','ariaLabel'],['[data-en-alt]','enAlt','alt'],['[data-en-src]','enSrc','src']].flatMap(([s,k,p])=>$$(s).map(el=>({el,p,ko:p==='src'?el.getAttribute('src'):el[p],en:el.dataset[k]})));
+const texts=[['[data-en]','en','innerHTML'],['[data-en-label]','enLabel','ariaLabel'],['[data-en-alt]','enAlt','alt'],['[data-en-src]','enSrc','src'],['[data-en-href]','enHref','href']].flatMap(([s,k,p])=>$$(s).map(el=>({el,p,ko:p==='src'||p==='href'?el.getAttribute(p):el[p],en:el.dataset[k]})));
 let lang,theme;
 const label=()=>{themeButton.ariaLabel=lang==='en'?`Switch to ${theme==='dark'?'light':'dark'} mode`:`${theme==='dark'?'라이트':'다크'} 모드로 전환`};
 const setTheme=t=>{theme=root.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0f0f0f':'#fbfbfb';label()};
