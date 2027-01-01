@@ -1,7 +1,7 @@
 /* 모든 페이지가 함께 쓰는 색, 헤더, 푸터 */
-:root{color-scheme:light;--page:#fbfbfb;--ink:#0d0d0d;--sub:#5c5c5c;--line:#dedede;--r:28px;--pad:clamp(20px,3vw,48px)}
+:root{color-scheme:light;--page:#fbfbfb;--ink:#0d0d0d;--sub:#5c5c5c;--faint:#8c8c8c;--line:#dedede;--r:28px;--pad:clamp(20px,3vw,48px)}
 /* 테마는 site.js 가 html 의 data-theme 에 적는다. */
-[data-theme=dark]{color-scheme:dark;--page:#0f0f0f;--ink:#f4f4f4;--sub:#a3a3a3;--line:#2c2c2c}
+[data-theme=dark]{color-scheme:dark;--page:#0f0f0f;--ink:#f4f4f4;--sub:#a3a3a3;--faint:#6c6c6c;--line:#2c2c2c}
 *{box-sizing:border-box;margin:0}
 body{min-height:100dvh;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
@@ -27,7 +27,7 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
 .footer svg{display:block;width:120px;height:auto;fill:var(--ink)}
 .footer a{padding:8px 0;text-decoration:none}.footer nav span{font-weight:700;color:var(--ink)}
-.biz{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;font-size:13px}.footer .biz+a{justify-self:end;padding:4px 0;font-size:13px}
+.biz{display:flex;flex-wrap:wrap;gap:2px 0;margin:0 0 0 -9px;clip-path:inset(0 0 0 2px);font-size:13px}.biz,.biz+a{color:var(--faint)}.footer .biz a{text-decoration:underline}.biz span{position:relative;padding:0 9px}.biz span::before{content:"";position:absolute;left:0;top:calc(50% - 5px);height:10px;border-left:1px solid;opacity:.45}.footer .biz+a{justify-self:end;padding:4px 0;font-size:13px}
 @keyframes hop{30%{transform:translateY(-32px) scaleY(1.04)}60%{transform:scaleY(.96)}}
 @media(max-width:700px){.header{gap:12px}.header nav{gap:4px}.contact,.lang summary span{display:none}.lang summary{justify-content:center;width:44px}.header .theme{margin-left:0}.footer{font-size:14px}.footer-in{grid-template-columns:1fr;padding-block:22px 14px}.footer nav{gap:0 12px}.footer svg{width:100px}.footer .biz+a{justify-self:start;padding:8px 0}}
 @media(max-width:350px){.logo .letters{width:102px}}
